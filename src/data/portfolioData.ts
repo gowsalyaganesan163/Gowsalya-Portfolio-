@@ -6,7 +6,7 @@ import {
 } from '../types/portfolio';
 
 export const RESUME_AVAILABLE = true;
-export const RESUME_PDF_PATH = '/resume/Gowsalya-Ganesan-Resume.pdf';
+export const RESUME_PDF_PATH = `${import.meta.env.BASE_URL}resume/Gowsalya-Ganesan-Resume.pdf`;
 
 export const PROFILE = {
   mark: 'GG',
