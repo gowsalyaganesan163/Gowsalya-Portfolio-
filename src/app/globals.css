@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #08080d;
+  --bg-secondary: #111019;
+  --bg-elevated: #21182f;
+  --violet: #8b5cf6;
+  --violet-bright: #a855f7;
+  --lavender: #c4b5fd;
+  --neon-highlight: #b794ff;
+  --text-main: #f5f3fa;
+  --text-secondary: #b2aabd;
+  --border-glass: rgba(196, 181, 253, 0.22);
+}
+
+@layer base {
+  html {
+    background-color: #08080d;
+    color: #f5f3fa;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #08080d;
+    color: #f5f3fa;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.font-sans-body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-label {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Real Glassmorphism with translucent violet-charcoal surfaces & readable fallback */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 22, 42, 0.9) 0%,
+    rgba(17, 16, 25, 0.95) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 181, 253, 0.16),
+    inset 0 0 24px rgba(139, 92, 246, 0.08),
+    0 22px 54px -20px rgba(0, 0, 0, 0.88);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(28, 22, 42, 0.65) 0%,
+      rgba(17, 16, 25, 0.78) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+@keyframes burgundyDriftOne {
+  0%,
+  100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+@keyframes burgundyDriftTwo {
+  0%,
+  100% {
+    transform: translate3d(4%, 2%, 0) scale(1.03);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.97);
+    opacity: 0.9;
+  }
+}
+
+.ambient-burgundy-one {
+  animation: burgundyDriftOne 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-burgundy-two {
+  animation: burgundyDriftTwo 30s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.crimson-underline {
+  position: relative;
+}
+
+.crimson-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #8B5CF6;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crimson-underline:hover::after,
+.crimson-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@keyframes techMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tech-marquee {
+  display: flex;
+  width: max-content;
+  animation: techMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-tech-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes surfaceSweep {
+  0%,
+  55% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.luxury-sweep {
+  overflow: hidden;
+}
+
+.luxury-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0) 0%,
+    rgba(196, 181, 253, 0.14) 50%,
+    rgba(139, 92, 246, 0) 100%
+  );
+  animation: surfaceSweep 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 34s linear infinite;
+  will-change: transform;
+}
+
+@keyframes timelinePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.animate-timeline-pulse {
+  animation: timelinePulse 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes portfolioBackdropLoop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    background-position: 0% 50%;
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+    background-position: 100% 50%;
+  }
+}
+
+.portfolio-backdrop-loop {
+  background-size: 240% 240%;
+  animation: portfolioBackdropLoop 14s ease-in-out infinite;
+  will-change: transform, background-position;
+}
+
+@keyframes footerNeonTrace {
+  0% {
+    stroke-dashoffset: 360;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.footer-neon-trace {
+  stroke-dasharray: 85 275;
+  animation: footerNeonTrace 8s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(139, 92, 246, 0.5));
+}
+
+@keyframes portfolioTypeLetter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  7%,
+  86% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  95%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, -4px, 0) scale(0.98);
+  }
+}
+
+.portfolio-type-letter {
+  display: inline-block;
+  animation: portfolioTypeLetter 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes portfolioCoralSweep {
+  0%,
+  22% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.48;
+  }
+  62%,
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.portfolio-coral-sweep {
+  animation: portfolioCoralSweep 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .ambient-burgundy-one,
+  .ambient-burgundy-two,
+  .animate-tech-marquee,
+  .animate-slow-orbit,
+  .animate-timeline-pulse,
+  .portfolio-backdrop-loop,
+  .footer-neon-trace,
+  .portfolio-type-letter,
+  .portfolio-coral-sweep,
+  .luxury-sweep::after {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

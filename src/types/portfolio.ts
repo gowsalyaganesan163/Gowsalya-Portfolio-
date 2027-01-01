@@ -12,19 +12,30 @@ export interface SkillCategory {
 }
 
 export type ProjectCategory =
-  | 'Deep Learning'
-  | 'NLP & RAG'
-  | 'Machine Learning'
-  | 'Data Science & Analytics'
-  | 'Automation & Tooling';
+  | 'GenAI'
+  | 'Machine Learning (ML)'
+  | 'Deep Learning (DL)'
+  | 'Data Processing & Mining'
+  | 'Data Analytics & Business Intelligence'
+  | 'Python Automation & Development'
+  | 'Statistics';
 
 export type ProjectVisualKind =
+  | 'vision-label'
   | 'brain-mri'
   | 'basket-graph'
   | 'smart-text'
   | 'rag-pipeline'
   | 'cat-gan'
   | 'seismic-dbscan'
+  | 'air-quality-pca'
+  | 'breast-cancer-ml'
+  | 'gold-price'
+  | 'regression-analyzer'
+  | 'descriptive-stats'
+  | 'sampling-simulator'
+  | 'dashboard-bi'
+  | 'automation-flow'
   | 'archive-default';
 
 export interface PortfolioProject {
